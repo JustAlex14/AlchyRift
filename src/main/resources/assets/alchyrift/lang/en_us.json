@@ -51,6 +51,8 @@
   "screen.alchyrift.gate.expand.tip": "The room is %s x %s chunks. Grow it to %s x %s chunks for %s x %s.",
   "screen.alchyrift.gate.expand.max": "The room is %s x %s chunks: as large as rooms get.",
   "message.alchyrift.room.grown": "The room grew to %s x %s chunks",
+  "message.alchyrift.room.limit": "You already own %s rooms, the most you may have. Delete one to make another",
+  "message.alchyrift.room.create_missing": "Making a room takes %s x %s",
   "message.alchyrift.room.grow_missing": "Growing the room takes %s x %s",
   "message.alchyrift.room.grow_missing_extra": "Growing the room takes %s x %s and a %s",
   "screen.alchyrift.gate.expand.tip_extra": "The room is %s x %s chunks. Grow it to %s x %s chunks for %s x %s and a %s.",

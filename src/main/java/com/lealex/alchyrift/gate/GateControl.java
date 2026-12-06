@@ -117,6 +117,27 @@ public final class GateControl {
         tell(player, Component.translatable("message.alchyrift.room.grown", chunks, chunks));
     }
 
+    /**
+     * Whether a player may create one more room: under the config's per-player limit, and able to pay its price
+     * (taken here when they can; nothing in creative). Tells them why not.
+     */
+    private static boolean mayCreate(ServerPlayer player, RiftRooms rooms) {
+        int limit = Config.maxRoomsPerPlayer();
+        if (limit >= 0 && rooms.ownedCount(player.getUUID()) >= limit) {
+            tell(player, Component.translatable("message.alchyrift.room.limit", limit));
+            return false;
+        }
+        int cost = Config.createCost();
+        if (cost <= 0 || player.getAbilities().instabuild) return true;
+        Item item = Config.createItem();
+        if (player.getInventory().countItem(item) < cost) {
+            tell(player, Component.translatable("message.alchyrift.room.create_missing", cost, new ItemStack(item).getHoverName()));
+            return false;
+        }
+        player.getInventory().clearOrCountMatchingItems(stack -> stack.is(item), cost, player.inventoryMenu.getCraftSlots());
+        return true;
+    }
+
     private static GateMessages.RoomEntry entry(RiftRooms.Room room, ServerPlayer player) {
         return new GateMessages.RoomEntry(room.id(), clip(room.displayName()), clip(room.ownerName()), room.ownedBy(player.getUUID()));
     }
@@ -133,7 +154,7 @@ public final class GateControl {
 
         switch (action.kind()) {
             case CREATE_ROOM -> {
-                if (!text.isEmpty()) rooms.create(0, player.getUUID(), player.getScoreboardName(), text);
+                if (!text.isEmpty() && mayCreate(player, rooms)) rooms.create(0, player.getUUID(), player.getScoreboardName(), text);
             }
             case CHOOSE_ROOM -> {
                 RiftRooms.Room chosen = rooms.get(action.number());

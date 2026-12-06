@@ -7,6 +7,9 @@
 | Section | Setting | Default | Meaning |
 |---|---|---|---|
 | `rooms` | `maxLoadedRooms` | -1 | how many rooms stay loaded with nobody inside (the most recently entered are kept). -1 every room, 0 none |
+| `rooms` | `maxRoomsPerPlayer` | 5 | how many rooms one player may own. Creating one from a gate's screen is refused past it. Rooms made with commands don't count. -1 no limit |
+| `rooms` | `createItem` | `alchyrift:void_seed` | the item creating a room from a gate's screen costs (free in creative) |
+| `rooms` | `createCost` | 0 | how many of that item creating a room costs. 0 free |
 | `rooms` | `maxRoomSize` | 3 | the largest a room can grow, in chunks along one side (1 to 6) |
 | `rooms` | `growItem` | `alchyrift:void_seed` | the item a growth costs |
 | `rooms` | `growCosts` | `[1, 3, 6, 10, 15]` | how many of that item each growth costs, from 1 x 1 to 2 x 2, then 2 x 2 to 3 x 3, and so on. Later growths cost the last number |

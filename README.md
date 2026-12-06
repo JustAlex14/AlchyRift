@@ -26,7 +26,7 @@ A rift mod for NeoForge (Minecraft 26.1.2), built on [AlchyX](https://github.com
 
 ## Configuration
 
-`config/alchyrift-common.toml` sets the largest room size and the price of each growth, the floor block a gate takes for each dimension (custom dimensions included), and how far surge crystals push a conduit. `config/alchyrift-client.toml` sets how far and how detailed the miniatures are drawn.
+`config/alchyrift-common.toml` sets the largest room size, how many rooms each player may own and what creating one costs, the price of each growth, the floor block a gate takes for each dimension (custom dimensions included), and how far surge crystals push a conduit. `config/alchyrift-client.toml` sets how far and how detailed the miniatures are drawn.
 
 ## Building
 

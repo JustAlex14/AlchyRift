@@ -30,6 +30,19 @@ public final class Config {
                     "A room is 1, 4, 9 or more chunks depending on its size.")
             .defineInRange("maxLoadedRooms", -1, -1, 100000);
 
+    public static final ModConfigSpec.IntValue MAX_ROOMS_PER_PLAYER = BUILDER
+            .comment("How many rooms one player may own. Creating a room from a gate's screen is refused past this.",
+                    "Rooms made with /alchyrift commands don't count against it. -1: no limit.")
+            .defineInRange("maxRoomsPerPlayer", 5, -1, 10000);
+
+    public static final ModConfigSpec.ConfigValue<String> CREATE_ITEM = BUILDER
+            .comment("The item creating a room from a gate's screen costs (players in creative mode pay nothing).")
+            .define("createItem", "alchyrift:void_seed");
+
+    public static final ModConfigSpec.IntValue CREATE_COST = BUILDER
+            .comment("How many of that item creating a room costs. 0: creating a room is free.")
+            .defineInRange("createCost", 0, 0, 6400);
+
     public static final ModConfigSpec.IntValue MAX_ROOM_SIZE = BUILDER
             .comment("The largest a room can be grown to from the gate screen, in chunks along one side.",
                     "Every room starts at 1 (1 x 1 chunk). 3 means up to 3 x 3 chunks. 1: rooms never grow.")
@@ -103,6 +116,21 @@ public final class Config {
         return read(MAX_LOADED_ROOMS, -1);
     }
 
+    /** How many rooms one player may own (-1: no limit). */
+    public static int maxRoomsPerPlayer() {
+        return read(MAX_ROOMS_PER_PLAYER, 5);
+    }
+
+    /** What creating a room costs; the void seed if the config names something that isn't an item. */
+    public static Item createItem() {
+        return itemOr(CREATE_ITEM);
+    }
+
+    /** How many of {@link #createItem()} creating a room costs (0: free). */
+    public static int createCost() {
+        return read(CREATE_COST, 0);
+    }
+
     /** The largest tier a room may be grown to (tier n is (n + 1) chunks a side). */
     public static int maxRoomTier() {
         return read(MAX_ROOM_SIZE, 3) - 1;
@@ -110,8 +138,12 @@ public final class Config {
 
     /** What growing a room costs; the void seed if the config names something that isn't an item. */
     public static Item growItem() {
+        return itemOr(GROW_ITEM);
+    }
+
+    private static Item itemOr(ModConfigSpec.ConfigValue<String> value) {
         try {
-            Identifier id = Identifier.tryParse(GROW_ITEM.get());
+            Identifier id = Identifier.tryParse(value.get());
             if (id != null && BuiltInRegistries.ITEM.containsKey(id)) {
                 Item item = BuiltInRegistries.ITEM.getValue(id);
                 if (item != Items.AIR) return item;

@@ -152,6 +152,13 @@ public final class RiftRooms extends SavedData {
         return rooms.values();
     }
 
+    /** How many rooms a player owns. */
+    public int ownedCount(UUID player) {
+        int owned = 0;
+        for (Room room : rooms.values()) if (room.ownedBy(player)) owned++;
+        return owned;
+    }
+
     /** The rooms a player may open a gate onto: their own first, then the shared ones, then the unowned. */
     public List<Room> usableBy(UUID player, String playerName) {
         List<Room> usable = new ArrayList<>();

@@ -8,7 +8,7 @@ What a modpack maker can change in AlchyRift without code: crafting recipes, the
 |---|---|
 | Crafting recipes (18) | `data/alchyrift/recipe/<item>.json` |
 | Gate shapes | `data/alchyrift/multiblock/rift_gate.json` and `greater_rift_gate.json` |
-| Room growth costs | `config/alchyrift-common.toml`, section `rooms` |
+| Room growth costs, rooms per player, room creation cost | `config/alchyrift-common.toml`, section `rooms` |
 | Gate floors per dimension | `config/alchyrift-common.toml`, section `gates` |
 | Surge crystals | `config/alchyrift-common.toml`, section `conduits` |
 | The rift dimension | `data/alchyrift/dimension/`, `dimension_type/`, `worldgen/` |
