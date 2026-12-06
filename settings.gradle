@@ -11,10 +11,17 @@ plugins {
 }
 
 // AlchyX (the multiblock library) lives in its own repository next to this one. includeBuild makes Gradle build it
-// from source and use it for "com.lealex:alchyx" below, so both can be edited together without publishing.
-// Without the folder, Gradle looks for a published com.lealex:alchyx in the repositories instead.
+// from source and use it for "com.lealex:alchyx", so both can be edited together without publishing.
+// Without the folder (a fresh clone, a CI build), Gradle clones AlchyX from GitHub and builds the git tag named after
+// alchyx_version in gradle.properties (e.g. tag 0.3.1). Each AlchyX release needs that tag.
 if (file('../AlchyX').exists()) {
     includeBuild('../AlchyX')
+} else {
+    sourceControl {
+        gitRepository(uri('https://github.com/JustAlex14/AlchyX.git')) {
+            producesModule('com.lealex:alchyx')
+        }
+    }
 }
 
 rootProject.name = 'AlchyRift'

@@ -82,6 +82,6 @@ side="BOTH"
 [[dependencies."${mod_id}"]]
 modId="alchyx"
 type="required"
-versionRange="[${alchyx_version},)"
+versionRange="${alchyx_version_range}"
 ordering="AFTER"
 side="BOTH"
